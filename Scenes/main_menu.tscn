@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://cpu4heywx13bw"]
+
+[ext_resource type="Script" uid="uid://br35k8gjy0wjd" path="res://main_menu.gd" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://dfsfvpc4w3q64" path="res://GameImages/DesertRun.png" id="2_n45e2"]
+[ext_resource type="Script" uid="uid://dv2wa2djruc3g" path="res://Scripts/open_game_button.gd" id="3_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://cml2rhny2oxly" path="res://GameImages/RainyIsland.png" id="4_opfnp"]
+[ext_resource type="Texture2D" uid="uid://drpno5ctdquuw" path="res://GameImages/ObstacleCourse.png" id="5_cp0ys"]
+
+[node name="Portfolio" type="Control" unique_id=186963474]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48xlc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1126688314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=829828965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.026717266, 0.07322977, 0.051292397, 0.7490196)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1765163006]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1583903055]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="VBoxContainer" parent="Margin/Layout" unique_id=1476917566]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/Layout/Header" unique_id=168617143]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Header/TopBar" unique_id=399783494]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QuitButton" type="Button" parent="Margin/Layout/Header/TopBar" unique_id=836679128]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "QUIT"
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Header" unique_id=1921431022]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -48.945)
+theme_override_colors/font_color = Color(0.73493916, 0.39852563, 1.92523e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 56
+text = "My Game Portfolio"
+horizontal_alignment = 1
+
+[node name="AuthorLabel" type="Label" parent="Margin/Layout/Header" unique_id=1837891349]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -55.015)
+theme_override_font_sizes/font_size = 26
+text = "MADE BY JUSTIN BOUFFARD"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Layout" unique_id=1189506637]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="GameList" type="VBoxContainer" parent="Margin/Layout/Scroll" unique_id=2066079515]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="Game1" type="HBoxContainer" parent="Margin/Layout/Scroll/GameList" unique_id=1678490045]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game1" unique_id=2072065849]
+custom_minimum_size = Vector2(400, 260)
+layout_mode = 2
+texture = ExtResource("2_n45e2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game1" unique_id=648890859]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=1437059513]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.3, 0.24, 1)
+theme_override_font_sizes/font_size = 30
+text = "Desert Run"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=2130216977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "This is an infinite runner where you can double jump and dash in any direction you want! The goal is to survive as long as you can while you run away from a storm in dangerous terrain!"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=400104950]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "MADE WITH OLIVIER BACHAND AND MICAH BAYLEY"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=1514362118]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=543578509]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "PLAY"
+script = ExtResource("3_1ehe0")
+game_folder = "Desert Run"
+exe_name = "Desert Run.exe"
+
+[node name="Game2" type="HBoxContainer" parent="Margin/Layout/Scroll/GameList" unique_id=883891655]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game2" unique_id=774944548]
+custom_minimum_size = Vector2(400, 260)
+layout_mode = 2
+texture = ExtResource("4_opfnp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game2" unique_id=1400624314]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=1102602645]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.8, 0.44, 1)
+theme_override_font_sizes/font_size = 30
+text = "Rainy Island"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=382090177]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Explore a beautiful and lush island while listening to calm music. I worked hard on the shader of the water and the realism of the island."
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=695914034]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "MADE SOLO"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=140992760]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=1494834827]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "PLAY"
+script = ExtResource("3_1ehe0")
+game_folder = "Rainy Island"
+exe_name = "Module 2.exe"
+
+[node name="Game3" type="HBoxContainer" parent="Margin/Layout/Scroll/GameList" unique_id=319333214]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game3" unique_id=348682862]
+custom_minimum_size = Vector2(400, 260)
+layout_mode = 2
+texture = ExtResource("5_cp0ys")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game3" unique_id=2099812563]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1481782314]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.6, 0.86, 1)
+theme_override_font_sizes/font_size = 30
+text = "Obstacle Course"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1065006309]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "This is your classic obstacle course! Control a third person character through dangerous obstacles and make it to the end without falling!"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1665841414]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "MADE SOLO"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1188870092]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=948569386]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "PLAY"
+script = ExtResource("3_1ehe0")
+game_folder = "Obstacle Course"
+exe_name = "Obstacle Course.exe"
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Layout" unique_id=493237179]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="GithubLink" type="LinkButton" parent="Margin/Layout/Footer" unique_id=496510169]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "GITHUB"
+underline = 1
+uri = "https://github.com/JustinBouffard"
+
+[node name="LinkedinLink" type="LinkButton" parent="Margin/Layout/Footer" unique_id=1897498382]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "LINKEDIN"
+underline = 1
+uri = "https://www.linkedin.com/in/justin-bouffard-55b851234/"
+
+[node name="ItchLink" type="LinkButton" parent="Margin/Layout/Footer" unique_id=2134258476]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "See more on ITCH.IO"
+underline = 1
+uri = "https://justinbouffard.itch.io/"
+
+[connection signal="pressed" from="Margin/Layout/Header/TopBar/QuitButton" to="." method="_on_quit_button_pressed"]
