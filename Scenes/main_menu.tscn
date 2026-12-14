@@ -5,6 +5,102 @@
 [ext_resource type="Script" uid="uid://dv2wa2djruc3g" path="res://Scripts/open_game_button.gd" id="3_1ehe0"]
 [ext_resource type="Texture2D" uid="uid://cml2rhny2oxly" path="res://GameImages/RainyIsland.png" id="4_opfnp"]
 [ext_resource type="Texture2D" uid="uid://drpno5ctdquuw" path="res://GameImages/ObstacleCourse.png" id="5_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://cte32aknvkjm3" path="res://GameImages/leaf.svg" id="6_leaf"]
+[ext_resource type="Texture2D" uid="uid://ckasdo04xn76e" path="res://GameImages/forest_background.svg" id="7_forest"]
+[ext_resource type="Texture2D" uid="uid://i4ddep60ugvc" path="res://GameImages/game_placeholder.svg" id="8_placeholder"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16, 0.23, 0.17, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.85, 0.56, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.64, 0.75, 0.49, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.49, 0.62, 0.37, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.34, 0.47, 0.25, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="ForestTheme"]
+default_font_size = 17
+Button/colors/font_color = Color(0.055, 0.12, 0.075, 1)
+Button/colors/font_disabled_color = Color(0.52, 0.59, 0.5, 1)
+Button/colors/font_hover_color = Color(0.035, 0.09, 0.05, 1)
+Button/colors/font_pressed_color = Color(0.95, 0.95, 0.83, 1)
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("ButtonFocus")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonPressed")
+Label/colors/font_color = Color(0.88, 0.91, 0.82, 1)
+LinkButton/colors/font_color = Color(0.69, 0.76, 0.61, 1)
+LinkButton/colors/font_hover_color = Color(0.93, 0.87, 0.63, 1)
+LinkButton/colors/font_pressed_color = Color(0.93, 0.87, 0.63, 1)
+LinkButton/font_sizes/font_size = 15
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.055, 0.118, 0.086, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.48, 0.33, 0.55)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
 
 [node name="Portfolio" type="Control" unique_id=186963474]
 layout_mode = 3
@@ -13,6 +109,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("ForestTheme")
 script = ExtResource("1_48xlc")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1126688314]
@@ -22,6 +119,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_forest")
 expand_mode = 1
 stretch_mode = 6
 
@@ -33,7 +132,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.026717266, 0.07322977, 0.051292397, 0.7490196)
+color = Color(0.015, 0.04, 0.025, 0.16)
+
+[node name="Leaves" type="CPUParticles2D" parent="." unique_id=989567588]
+amount = 32
+texture = ExtResource("6_leaf")
+lifetime = 12.0
+preprocess = 12.0
+emission_shape = 3
+emission_rect_extents = Vector2(576, 20)
+direction = Vector2(0.3, 1)
+spread = 25.0
+gravity = Vector2(3, 8)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+angular_velocity_min = -55.0
+angular_velocity_max = 55.0
+scale_amount_min = 0.45
+color = Color(0.75, 0.9, 0.6, 0.65)
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1765163006]
 layout_mode = 1
@@ -42,49 +158,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 18
 
 [node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1583903055]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 
 [node name="Header" type="VBoxContainer" parent="Margin/Layout" unique_id=1476917566]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 2
 
-[node name="TopBar" type="HBoxContainer" parent="Margin/Layout/Header" unique_id=168617143]
+[node name="TopSpacer" type="Control" parent="Margin/Layout/Header" unique_id=2016688283]
+visible = false
+custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
-
-[node name="Spacer" type="Control" parent="Margin/Layout/Header/TopBar" unique_id=399783494]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="QuitButton" type="Button" parent="Margin/Layout/Header/TopBar" unique_id=836679128]
-custom_minimum_size = Vector2(100, 40)
-layout_mode = 2
-text = "QUIT"
 
 [node name="TitleLabel" type="Label" parent="Margin/Layout/Header" unique_id=1921431022]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -48.945)
-theme_override_colors/font_color = Color(0.73493916, 0.39852563, 1.92523e-07, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 56
-text = "My Game Portfolio"
+theme_override_colors/font_color = Color(0.94, 0.92, 0.79, 1)
+theme_override_font_sizes/font_size = 42
+text = "Game Portfolio"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="AuthorLabel" type="Label" parent="Margin/Layout/Header" unique_id=1837891349]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -55.015)
-theme_override_font_sizes/font_size = 26
-text = "MADE BY JUSTIN BOUFFARD"
+theme_override_colors/font_color = Color(0.7, 0.77, 0.61, 1)
+theme_override_font_sizes/font_size = 15
+text = "JUSTIN BOUFFARD"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Scroll" type="ScrollContainer" parent="Margin/Layout" unique_id=1189506637]
 layout_mode = 2
@@ -95,102 +201,112 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme_override_constants/separation = 48
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Game1" type="HBoxContainer" parent="Margin/Layout/Scroll/GameList" unique_id=1678490045]
+[node name="Game1" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=928509437]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="BoxContainer" parent="Margin/Layout/Scroll/GameList/Game1" unique_id=1678490045]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
-[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game1" unique_id=2072065849]
-custom_minimum_size = Vector2(400, 260)
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game1/Content" unique_id=2072065849]
+custom_minimum_size = Vector2(320, 200)
 layout_mode = 2
 texture = ExtResource("2_n45e2")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game1" unique_id=648890859]
-custom_minimum_size = Vector2(420, 0)
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game1/Content" unique_id=648890859]
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=1437059513]
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Content/Info" unique_id=1437059513]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.3, 0.24, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.94, 0.92, 0.79, 1)
+theme_override_font_sizes/font_size = 27
 text = "Desert Run"
-horizontal_alignment = 1
-
-[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=2130216977]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "This is an infinite runner where you can double jump and dash in any direction you want! The goal is to survive as long as you can while you run away from a storm in dangerous terrain!"
-horizontal_alignment = 3
 autowrap_mode = 3
 
-[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=400104950]
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Content/Info" unique_id=2130216977]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "This is an infinite runner where you can double jump and dash in any direction you want! The goal is to survive as long as you can while you run away from a storm in dangerous terrain!"
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game1/Content/Info" unique_id=400104950]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.57, 1)
 theme_override_font_sizes/font_size = 14
 text = "MADE WITH OLIVIER BACHAND AND MICAH BAYLEY"
-horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=1514362118]
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game1/Content/Info" unique_id=1514362118]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game1/Info" unique_id=543578509]
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game1/Content/Info" unique_id=543578509]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "PLAY"
 script = ExtResource("3_1ehe0")
 game_folder = "Desert Run"
 exe_name = "Desert Run.exe"
+show_itch_option = true
+itch_url = "asssss"
 
-[node name="Game2" type="HBoxContainer" parent="Margin/Layout/Scroll/GameList" unique_id=883891655]
+[node name="Game2" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=1313044502]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="BoxContainer" parent="Margin/Layout/Scroll/GameList/Game2" unique_id=883891655]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
-[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game2" unique_id=774944548]
-custom_minimum_size = Vector2(400, 260)
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game2/Content" unique_id=774944548]
+custom_minimum_size = Vector2(320, 200)
 layout_mode = 2
 texture = ExtResource("4_opfnp")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game2" unique_id=1400624314]
-custom_minimum_size = Vector2(420, 0)
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game2/Content" unique_id=1400624314]
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=1102602645]
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Content/Info" unique_id=1102602645]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.18, 0.8, 0.44, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.94, 0.92, 0.79, 1)
+theme_override_font_sizes/font_size = 27
 text = "Rainy Island"
-horizontal_alignment = 1
-
-[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=382090177]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Explore a beautiful and lush island while listening to calm music. I worked hard on the shader of the water and the realism of the island."
-horizontal_alignment = 3
 autowrap_mode = 3
 
-[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=695914034]
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Content/Info" unique_id=382090177]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Explore a beautiful and lush island while listening to calm music. I worked hard on the shader of the water and the realism of the island."
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game2/Content/Info" unique_id=695914034]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.57, 1)
 theme_override_font_sizes/font_size = 14
 text = "MADE SOLO"
-horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=140992760]
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game2/Content/Info" unique_id=140992760]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game2/Info" unique_id=1494834827]
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game2/Content/Info" unique_id=1494834827]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "PLAY"
@@ -198,49 +314,53 @@ script = ExtResource("3_1ehe0")
 game_folder = "Rainy Island"
 exe_name = "Module 2.exe"
 
-[node name="Game3" type="HBoxContainer" parent="Margin/Layout/Scroll/GameList" unique_id=319333214]
+[node name="Game3" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=754441886]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="BoxContainer" parent="Margin/Layout/Scroll/GameList/Game3" unique_id=319333214]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
-[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game3" unique_id=348682862]
-custom_minimum_size = Vector2(400, 260)
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game3/Content" unique_id=348682862]
+custom_minimum_size = Vector2(320, 200)
 layout_mode = 2
 texture = ExtResource("5_cp0ys")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game3" unique_id=2099812563]
-custom_minimum_size = Vector2(420, 0)
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game3/Content" unique_id=2099812563]
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1481782314]
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Content/Info" unique_id=1481782314]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.6, 0.86, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.94, 0.92, 0.79, 1)
+theme_override_font_sizes/font_size = 27
 text = "Obstacle Course"
-horizontal_alignment = 1
-
-[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1065006309]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "This is your classic obstacle course! Control a third person character through dangerous obstacles and make it to the end without falling!"
-horizontal_alignment = 3
 autowrap_mode = 3
 
-[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1665841414]
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Content/Info" unique_id=1065006309]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "This is your classic obstacle course! Control a third person character through dangerous obstacles and make it to the end without falling!"
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game3/Content/Info" unique_id=1665841414]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.57, 1)
 theme_override_font_sizes/font_size = 14
 text = "MADE SOLO"
-horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=1188870092]
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game3/Content/Info" unique_id=1188870092]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game3/Info" unique_id=948569386]
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game3/Content/Info" unique_id=948569386]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "PLAY"
@@ -248,30 +368,174 @@ script = ExtResource("3_1ehe0")
 game_folder = "Obstacle Course"
 exe_name = "Obstacle Course.exe"
 
+[node name="Game4" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=686255258]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="BoxContainer" parent="Margin/Layout/Scroll/GameList/Game4" unique_id=1140739515]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game4/Content" unique_id=120113849]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+texture = ExtResource("8_placeholder")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game4/Content" unique_id=1680901916]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=1922919594]
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Knight Duels"
+autowrap_mode = 3
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=880139241]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "A new game is coming soon!"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=6472301]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=1062855406]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+disabled = true
+text = "COMING SOON"
+script = ExtResource("3_1ehe0")
+
+[node name="Game5" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=690600517]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="BoxContainer" parent="Margin/Layout/Scroll/GameList/Game5" unique_id=898449106]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game5/Content" unique_id=1757548768]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+texture = ExtResource("8_placeholder")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game5/Content" unique_id=383764290]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game5/Content/Info" unique_id=780725884]
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Puppet Hero"
+autowrap_mode = 3
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game5/Content/Info" unique_id=1310060466]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "A new game is coming soon!"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game5/Content/Info" unique_id=1647457088]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game5/Content/Info" unique_id=920274498]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+disabled = true
+text = "COMING SOON"
+script = ExtResource("3_1ehe0")
+
+[node name="Game6" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=202182254]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="BoxContainer" parent="Margin/Layout/Scroll/GameList/Game6" unique_id=414538609]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game6/Content" unique_id=1122273006]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+texture = ExtResource("8_placeholder")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Info" type="VBoxContainer" parent="Margin/Layout/Scroll/GameList/Game6/Content" unique_id=1021439143]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game6/Content/Info" unique_id=752406488]
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "WARNIN': The Jester Is Ballin'"
+autowrap_mode = 3
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game6/Content/Info" unique_id=220760753]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "A new game is coming soon!"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game6/Content/Info" unique_id=2135764806]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game6/Content/Info" unique_id=1519656314]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+disabled = true
+text = "COMING SOON"
+script = ExtResource("3_1ehe0")
+
 [node name="Footer" type="HBoxContainer" parent="Margin/Layout" unique_id=493237179]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 32
 alignment = 1
 
 [node name="GithubLink" type="LinkButton" parent="Margin/Layout/Footer" unique_id=496510169]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "GITHUB"
 underline = 1
 uri = "https://github.com/JustinBouffard"
 
 [node name="LinkedinLink" type="LinkButton" parent="Margin/Layout/Footer" unique_id=1897498382]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "LINKEDIN"
 underline = 1
 uri = "https://www.linkedin.com/in/justin-bouffard-55b851234/"
 
 [node name="ItchLink" type="LinkButton" parent="Margin/Layout/Footer" unique_id=2134258476]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "See more on ITCH.IO"
+text = "MORE ON ITCH.IO"
 underline = 1
 uri = "https://justinbouffard.itch.io/"
 
-[connection signal="pressed" from="Margin/Layout/Header/TopBar/QuitButton" to="." method="_on_quit_button_pressed"]
+[node name="QuitButton" type="Button" parent="." unique_id=836679128]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 18.0
+offset_right = -32.0
+offset_bottom = 56.0
+grow_horizontal = 0
+text = "QUIT"
+
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

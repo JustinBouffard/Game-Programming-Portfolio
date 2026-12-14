@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#1b352d"/>
+      <stop offset=".55" stop-color="#10251e"/>
+      <stop offset="1" stop-color="#081610"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#b6bb78" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#b6bb78" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="trees" width="280" height="650" patternUnits="userSpaceOnUse">
+      <path d="M22 650V0h19l11 650M175 650 187 0h15l10 650" fill="#06150f"/>
+      <path d="M33 166 0 118M37 249l65-91M195 181l-49-69M199 310l78-109" fill="none" stroke="#06150f" stroke-width="9"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <ellipse cx="800" cy="170" rx="700" ry="500" fill="url(#light)"/>
+  <path fill="#18372b" d="M0 490 100 347l100 143 96-183 119 183 94-130 103 130 103-210 122 210 88-146 112 146 112-198 109 198 88-145 104 145 100-170 114 170v410H0z"/>
+  <path fill="#112c22" d="M0 612 80 466l87 146 104-221 114 221 98-164 96 164 112-196 101 196 111-243 114 243 110-165 99 165 112-220 102 220 92-162 68 162v288H0z"/>
+  <path fill="#0b2118" d="M0 720 105 534l95 186 112-208 110 208 103-172 104 172 110-234 119 234 95-172 105 172 109-218 112 218 100-180 112 180 109-160v340H0z"/>
+  <path fill="url(#trees)" opacity=".38" d="M0 0h1600v900H0z"/>
+  <path fill="#071711" opacity=".8" d="M0 835q180-85 360-10t350 10q160-65 360-4t530-20v89H0z"/>
+</svg>
