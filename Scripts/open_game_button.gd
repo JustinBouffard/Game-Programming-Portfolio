@@ -9,8 +9,8 @@ extends Button
 @export var itch_url: String = ""
 
 func _ready() -> void:
-	visible = show_local_play_option
-	if show_local_play_option:
+	visible = show_local_play_option and not OS.has_feature("web")
+	if visible:
 		pressed.connect(_on_pressed)
 	if (show_itch_option or show_itch_download_option) and itch_url.strip_edges().is_empty():
 		push_warning("Set an itch.io URL for " + str(get_path()))
