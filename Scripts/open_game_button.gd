@@ -3,20 +3,29 @@ extends Button
 @export var game_folder: String = "NameOfTheGame"
 @export var exe_name: String = "NameOfTheGame.exe"
 @export var games_root: String = "Games"
+@export var show_local_play_option: bool = true
 @export var show_itch_option: bool = false
+@export var show_itch_download_option: bool = false
 @export var itch_url: String = ""
 
 func _ready() -> void:
-	pressed.connect(_on_pressed)
+	visible = show_local_play_option
+	if show_local_play_option:
+		pressed.connect(_on_pressed)
+	if (show_itch_option or show_itch_download_option) and itch_url.strip_edges().is_empty():
+		push_warning("Set an itch.io URL for " + str(get_path()))
 	if show_itch_option:
-		var itch_button := Button.new()
-		itch_button.text = "PLAY ON ITCH.IO"
-		itch_button.custom_minimum_size.y = 44
-		itch_button.disabled = itch_url.strip_edges().is_empty()
-		if itch_button.disabled:
-			push_warning("Set an itch.io URL for " + str(get_path()))
-		itch_button.pressed.connect(_on_itch_pressed)
-		get_parent().call_deferred("add_child", itch_button)
+		_add_itch_button("PLAY ON ITCH.IO")
+	if show_itch_download_option:
+		_add_itch_button("DOWNLOAD ON ITCH.IO")
+
+func _add_itch_button(button_text: String) -> void:
+	var itch_button := Button.new()
+	itch_button.text = button_text
+	itch_button.custom_minimum_size.y = 44
+	itch_button.disabled = itch_url.strip_edges().is_empty()
+	itch_button.pressed.connect(_on_itch_pressed)
+	get_parent().call_deferred("add_child", itch_button)
 
 func _get_exe_path() -> String:
 	var base_dir: String

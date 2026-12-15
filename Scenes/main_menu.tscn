@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://drpno5ctdquuw" path="res://GameImages/ObstacleCourse.png" id="5_cp0ys"]
 [ext_resource type="Texture2D" uid="uid://cte32aknvkjm3" path="res://GameImages/leaf.svg" id="6_leaf"]
 [ext_resource type="Texture2D" uid="uid://ckasdo04xn76e" path="res://GameImages/forest_background.svg" id="7_forest"]
-[ext_resource type="Texture2D" uid="uid://i4ddep60ugvc" path="res://GameImages/game_placeholder.svg" id="8_placeholder"]
+[ext_resource type="Texture2D" uid="uid://chcwn0cp6u5gn" path="res://GameImages/Screenshot 2026-12-14 231820.png" id="8_trj04"]
+[ext_resource type="Texture2D" uid="uid://c13r4ndtccveo" path="res://GameImages/WJ1GUo.png" id="9_16hvj"]
+[ext_resource type="Texture2D" uid="uid://b7xavgbxjgkcv" path="res://GameImages/GMNDBz.png" id="10_16hvj"]
 
 [sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
 content_margin_left = 20.0
@@ -258,7 +260,7 @@ script = ExtResource("3_1ehe0")
 game_folder = "Desert Run"
 exe_name = "Desert Run.exe"
 show_itch_option = true
-itch_url = "asssss"
+itch_url = "https://justinbouffard.itch.io/desert-run"
 
 [node name="Game2" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=1313044502]
 layout_mode = 2
@@ -313,6 +315,8 @@ text = "PLAY"
 script = ExtResource("3_1ehe0")
 game_folder = "Rainy Island"
 exe_name = "Module 2.exe"
+show_itch_download_option = true
+itch_url = "https://justinbouffard.itch.io/rainy-island"
 
 [node name="Game3" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=754441886]
 layout_mode = 2
@@ -367,6 +371,8 @@ text = "PLAY"
 script = ExtResource("3_1ehe0")
 game_folder = "Obstacle Course"
 exe_name = "Obstacle Course.exe"
+show_itch_option = true
+itch_url = "https://justinbouffard.itch.io/obstacle-course"
 
 [node name="Game4" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=686255258]
 layout_mode = 2
@@ -380,7 +386,7 @@ theme_override_constants/separation = 24
 [node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game4/Content" unique_id=120113849]
 custom_minimum_size = Vector2(320, 200)
 layout_mode = 2
-texture = ExtResource("8_placeholder")
+texture = ExtResource("8_trj04")
 expand_mode = 1
 stretch_mode = 6
 
@@ -399,7 +405,14 @@ autowrap_mode = 3
 [node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=880139241]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
-text = "A new game is coming soon!"
+text = "Roam the forest to find enemy knights to duel! Defeat them and let your squire loot them to gain money. Use that money in the shop for upgrades! Defeat as many knights as possible before being defeated!"
+autowrap_mode = 3
+
+[node name="CreditsLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=2104416481]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.57, 1)
+theme_override_font_sizes/font_size = 14
+text = "MADE WITH OLIVIER BACHAND"
 autowrap_mode = 3
 
 [node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=6472301]
@@ -409,9 +422,12 @@ size_flags_vertical = 3
 [node name="PlayButton" type="Button" parent="Margin/Layout/Scroll/GameList/Game4/Content/Info" unique_id=1062855406]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-disabled = true
-text = "COMING SOON"
+text = "PLAY"
 script = ExtResource("3_1ehe0")
+game_folder = "Knight Duelling"
+exe_name = "Knight Duelling.exe"
+show_itch_option = true
+itch_url = "https://justinbouffard.itch.io/knight-duels"
 
 [node name="Game5" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=690600517]
 layout_mode = 2
@@ -425,7 +441,7 @@ theme_override_constants/separation = 24
 [node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game5/Content" unique_id=1757548768]
 custom_minimum_size = Vector2(320, 200)
 layout_mode = 2
-texture = ExtResource("8_placeholder")
+texture = ExtResource("9_16hvj")
 expand_mode = 1
 stretch_mode = 6
 
@@ -444,7 +460,7 @@ autowrap_mode = 3
 [node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game5/Content/Info" unique_id=1310060466]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
-text = "A new game is coming soon!"
+text = "The puppet show is about to begin! Your little puppet must give it everything on stage. Every mistake brings you closer to breaking its strings. Keep the rhythm. Don't lose the thread."
 autowrap_mode = 3
 
 [node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game5/Content/Info" unique_id=1647457088]
@@ -455,8 +471,10 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 disabled = true
-text = "COMING SOON"
 script = ExtResource("3_1ehe0")
+show_local_play_option = false
+show_itch_download_option = true
+itch_url = "https://aetherion01.itch.io/puppethero-gamejam2026"
 
 [node name="Game6" type="PanelContainer" parent="Margin/Layout/Scroll/GameList" unique_id=202182254]
 layout_mode = 2
@@ -470,7 +488,7 @@ theme_override_constants/separation = 24
 [node name="Thumbnail" type="TextureRect" parent="Margin/Layout/Scroll/GameList/Game6/Content" unique_id=1122273006]
 custom_minimum_size = Vector2(320, 200)
 layout_mode = 2
-texture = ExtResource("8_placeholder")
+texture = ExtResource("10_16hvj")
 expand_mode = 1
 stretch_mode = 6
 
@@ -489,7 +507,7 @@ autowrap_mode = 3
 [node name="DescriptionLabel" type="Label" parent="Margin/Layout/Scroll/GameList/Game6/Content/Info" unique_id=220760753]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
-text = "A new game is coming soon!"
+text = "The Jester is out and about in the Asylum. Launch your ball to kill the guards trying to keep you in!"
 autowrap_mode = 3
 
 [node name="Spacer" type="Control" parent="Margin/Layout/Scroll/GameList/Game6/Content/Info" unique_id=2135764806]
@@ -500,8 +518,10 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 disabled = true
-text = "COMING SOON"
 script = ExtResource("3_1ehe0")
+show_local_play_option = false
+show_itch_download_option = true
+itch_url = "https://justinbouffard.itch.io/warning-the-jester-is-ballin"
 
 [node name="Footer" type="HBoxContainer" parent="Margin/Layout" unique_id=493237179]
 layout_mode = 2
